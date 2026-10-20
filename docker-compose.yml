@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:18
+    container_name: tornsuggest-db
+    environment:
+      POSTGRES_USER: tornsuggest
+      POSTGRES_PASSWORD: tornsuggest
+      POSTGRES_DB: tornsuggest
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - tornsuggest-pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tornsuggest -d tornsuggest"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  tornsuggest-pg:
