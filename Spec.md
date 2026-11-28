@@ -162,13 +162,12 @@ v1 has no `attempt`, `not_before`, `config`, `result`, or `dedupe_key` column.
 
 ## Tracked window
 
-`TRACKED_ITEM_LIMIT` caps what we fetch, including items listed right now. A bazaar sync stamps every present item, so recency alone does not enforce the cap.
+`TRACKED_ITEM_LIMIT` caps what we fetch among items currently listed. A closed bazaar keeps the listing from its last open sync, so those items stay eligible until the bazaar reopens and clears them.
 
-Slots go first to currently listed items, highest quantity first, then lowest item id. Delisted items fill only the remaining slots, newest `last_seen_listed_at` first.
+Slots go to currently listed items only, highest listed value (`list_price * list_qty`) first, then lowest item id. Delisted items are not fetched.
 
 - Market APIs are called for that set only.
 - A listed item outside the cap is not fetched. The suggestion list marks it `omitted`.
-- A delisted item inside a leftover slot is still fetched, so a relist can have history.
 - Gemini suggestions are produced only for window items that are `currently_listed`.
 - Leaving the window stops new fetches. Raw calls and quotes remain until retention deletes them.
 
@@ -390,7 +389,7 @@ Bind `127.0.0.1` and `LOCAL_API_PORT` only. No auth. CORS allows `https://www.to
 | `kind` | `changed`, `unchanged`, or `omitted`. |
 | `reason` | Full sentence. |
 
-Hold reasons name the gap: fresh-ask count, or age of the last Weav3r fetch. An item outside the cap uses `omitted` and says it fell outside the quantity cap, so it was not fetched and not priced. After a cursor run, only priced items are present.
+Hold reasons name the gap: fresh-ask count, or age of the last Weav3r fetch. An item outside the cap uses `omitted` and says it fell outside the tracked-item cap, so it was not fetched and not priced. After a cursor run, only priced items are present.
 
 **`GET /full-prompt`** — the live model input at request time. Same build as a Gemini suggest. Not a copy of a failed run. Holds and omitted rows are not included.
 

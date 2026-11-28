@@ -14,7 +14,7 @@ lint:
 	go vet ./...
 	golangci-lint run ./...
 
-run:
+run: db
 	go run .
 
 build:

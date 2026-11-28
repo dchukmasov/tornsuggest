@@ -211,7 +211,7 @@ func Assemble(now time.Time, p Params, items []Item, omitted []Omitted) Result {
 			ItemID:   it.ID,
 			Previous: it.Price,
 			Kind:     "omitted",
-			Reason:   "This item fell outside the quantity cap, so it was not fetched and not priced.",
+			Reason:   "This item fell outside the tracked-item cap, so it was not fetched and not priced.",
 		})
 	}
 	return out
